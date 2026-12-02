@@ -87,14 +87,14 @@ local SerializationVersion = 4
 local DefaultOptions = {
   MaxDepth = 64,
   MaxDecodeFrames = 512,
-  MaxTables = 30000,
-  MaxEntries = 150000,
-  MaxNodes = 300000,
-  MaxTypedObjects = 300000,
-  MaxStringLength = 2000000,
-  MaxTotalStringBytes = 4000000,
-  MaxBufferBytes = 1000000,
-  MaxBytes = 4000000,
+  MaxTables = math.huge,
+  MaxEntries = math.huge,
+  MaxNodes = math.huge,
+  MaxTypedObjects = math.huge,
+  MaxStringLength = math.huge,
+  MaxTotalStringBytes = math.huge,
+  MaxBufferBytes = math.huge,
+  MaxBytes = math.huge,
 }
 
 local TypeHandlers = {}
@@ -164,8 +164,8 @@ local function ResolveOptions(Options)
       Value = Default
     end
 
-    if not IsPositiveInteger(Value) then
-      Fail(Key .. ' must be a positive finite integer')
+    if Value ~= math.huge and not IsPositiveInteger(Value) then
+      Fail(Key .. ' must be a positive integer or math.huge')
     end
 
     if Key == 'MaxDepth' and Value > 256 then
